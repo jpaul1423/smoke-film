@@ -94,6 +94,45 @@
         .tag.highlight { background: #FFD100; color: #1a1a1a; }
         .tag.bad, .tag.lowlight { background: #f8d7da; color: #721c24; }
         .comment { color: #333; }
+        .filter-bar {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .filter-label {
+            font-weight: 600;
+            color: #555;
+            margin-right: 4px;
+        }
+        .filter-btn {
+            display: inline-block;
+            background: #e8f4fd;
+            color: #2774AE;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85em;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .filter-btn:hover { background: #d0e8f8; }
+        .filter-btn.active {
+            background: #2774AE;
+            color: white;
+            border-color: #1a5a8a;
+        }
+        .filter-btn.highlight { background: #FFD100; color: #1a1a1a; }
+        .filter-btn.highlight:hover { background: #e6be00; }
+        .filter-btn.highlight.active { background: #b8960a; border-color: #8a7008; }
+        .filter-btn.bad, .filter-btn.lowlight { background: #f8d7da; color: #721c24; }
+        .filter-btn.bad:hover, .filter-btn.lowlight:hover { background: #f1b0b7; }
+        .filter-btn.bad.active, .filter-btn.lowlight.active { background: #c9302c; color: white; border-color: #a02622; }
+        .filter-btn.all { background: #ddd; color: #333; }
+        .filter-btn.all:hover { background: #ccc; }
+        .filter-btn.all.active { background: #666; color: white; }
+        tr.hidden { display: none; }
         @media (max-width: 768px) {
             body { padding: 10px; }
             th, td { padding: 8px; font-size: 0.9em; }
@@ -106,7 +145,7 @@
         <a href="index.html">&larr; Back to all games</a>
     </div>
 
-    <div class="video-section">
+    <div class="video-section" id="section0">
         <h2 class="video-title">UCLA Smoke vs SB Blackout ｜ PDQ 2026</h2>
         <div class="video-container">
             <iframe id="player0"
@@ -115,7 +154,28 @@
                 allowfullscreen>
             </iframe>
         </div>
-        <table>
+        <div class="filter-bar" data-section="0">
+            <span class="filter-label">Filter:</span>
+            <span class="filter-btn all active" onclick="clearFilters(0)">All</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'boom')">boom</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'chip')">chip</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'dpr')">dpr</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'drago')">drago</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'dutch+oso')">dutch+oso</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'fab')">fab</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'fuego')">fuego</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'garfunkel')">garfunkel</span>
+            <span class="filter-btn highlight" onclick="toggleFilter(0, 'highlight')">highlight</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'oso')">oso</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'Ra')">Ra</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'ra')">ra</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'rump')">rump</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'special teams')">special teams</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'Special teams')">Special teams</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'zone o')">zone o</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'zone O')">zone O</span>
+        </div>
+        <table id="table0">
             <thead>
                 <tr>
                     <th style="width: 80px;">Time</th>
@@ -124,162 +184,162 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                <tr data-tags="rump">
                     <td><span class="timestamp" onclick="seekTo(0, 69)">1:09.47</span></td>
                     <td><span class="tag">rump</span></td>
                     <td class="comment">not your turn...</td>
                 </tr>
-                <tr>
+                <tr data-tags="dpr">
                     <td><span class="timestamp" onclick="seekTo(0, 83)">1:23.85</span></td>
                     <td><span class="tag">dpr</span></td>
                     <td class="comment">need to step out on your arounds, don&#x27;t throw it with your foot in the air</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 223)">3:43.79</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">fuego d</td>
                 </tr>
-                <tr>
+                <tr data-tags="ra">
                     <td><span class="timestamp" onclick="seekTo(0, 251)">4:11.98</span></td>
                     <td><span class="tag">ra</span></td>
                     <td class="comment">I like the body, try to stay on your toes more and move with them. you got driven onto your heels a couple times this game</td>
                 </tr>
-                <tr>
+                <tr data-tags="Special teams">
                     <td><span class="timestamp" onclick="seekTo(0, 276)">4:36.94</span></td>
                     <td><span class="tag">Special teams</span></td>
                     <td class="comment">Need to field the pull here, zam go upfield</td>
                 </tr>
-                <tr>
+                <tr data-tags="zone O">
                     <td><span class="timestamp" onclick="seekTo(0, 378)">6:18.91</span></td>
                     <td><span class="tag">zone O</span></td>
                     <td class="comment">need to do a better job moving against the defense in the middle. We&#x27;re moving with them every time the disc swings.</td>
                 </tr>
-                <tr>
+                <tr data-tags="zone o">
                     <td><span class="timestamp" onclick="seekTo(0, 444)">7:24.68</span></td>
                     <td><span class="tag">zone o</span></td>
                     <td class="comment">like this</td>
                 </tr>
-                <tr>
+                <tr data-tags="chip">
                     <td><span class="timestamp" onclick="seekTo(0, 456)">7:36.06</span></td>
                     <td><span class="tag">chip</span></td>
                     <td class="comment">Get upfield a bit, then widen out, you go straight to puma, which gives you way less space to work</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 465)">7:45.00</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">flowy breakside score</td>
                 </tr>
-                <tr>
+                <tr data-tags="special teams">
                     <td><span class="timestamp" onclick="seekTo(0, 483)">8:03.45</span></td>
                     <td><span class="tag">special teams</span></td>
                     <td class="comment">piss poor effort on this awesome pull by Oz</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 582)">9:42.42</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">Gravler&#x27;s roofing company</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 681)">11:21.18</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">dpr big d</td>
                 </tr>
-                <tr>
+                <tr data-tags="fab">
                     <td><span class="timestamp" onclick="seekTo(0, 749)">12:29.85</span></td>
                     <td><span class="tag">fab</span></td>
                     <td class="comment">don&#x27;t let em get by you! move with em and don&#x27;t let them make up the ground while you&#x27;re flatfooted</td>
                 </tr>
-                <tr>
+                <tr data-tags="Ra">
                     <td><span class="timestamp" onclick="seekTo(0, 816)">13:36.95</span></td>
                     <td><span class="tag">Ra</span></td>
                     <td class="comment">I love this look, you throw it while leaning back... shoulder and hips forward will help you drive that disc flatter and keep it turning over</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 978)">16:18.84</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">fab layout d</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 1003)">16:43.74</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">oso skyball score</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 1105)">18:25.00</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">rager run through d</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 1256)">20:56.19</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">puma nasty inside</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 1460)">24:20.99</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">dutch no fly zone</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(0, 1536)">25:36.74</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">fab score + celly</td>
                 </tr>
-                <tr>
+                <tr data-tags="boom">
                     <td><span class="timestamp" onclick="seekTo(0, 1612)">26:52.61</span></td>
                     <td><span class="tag">boom</span></td>
                     <td class="comment">unless there was someone deep of rager, I like this look, just the wrong throw poorly executed. Should be a hammer though</td>
                 </tr>
-                <tr>
+                <tr data-tags="">
                     <td><span class="timestamp" onclick="seekTo(0, 1652)">27:32.72</span></td>
                     <td></td>
                     <td class="comment">[boom\ Don&#x27;t like this one, just swing it. Would avoid being agressive with lateral throws, hard to catch</td>
                 </tr>
-                <tr>
+                <tr data-tags="fuego">
                     <td><span class="timestamp" onclick="seekTo(0, 1806)">30:06.00</span></td>
                     <td><span class="tag">fuego</span></td>
                     <td class="comment">guarding too close</td>
                 </tr>
-                <tr>
+                <tr data-tags="">
                     <td><span class="timestamp" onclick="seekTo(0, 1896)">31:36.06</span></td>
                     <td></td>
                     <td class="comment">[Rager\ make a harder cut you&#x27;re open! Also, clear harder you clog drago&#x27;s throwing lane for the first couple stalls</td>
                 </tr>
-                <tr>
+                <tr data-tags="drago">
                     <td><span class="timestamp" onclick="seekTo(0, 1911)">31:51.34</span></td>
                     <td><span class="tag">drago</span></td>
                     <td class="comment">this is an awesome look! just make it flat</td>
                 </tr>
-                <tr>
+                <tr data-tags="garfunkel">
                     <td><span class="timestamp" onclick="seekTo(0, 1947)">32:27.01</span></td>
                     <td><span class="tag">garfunkel</span></td>
                     <td class="comment">missed an orbit here</td>
                 </tr>
-                <tr>
+                <tr data-tags="boom">
                     <td><span class="timestamp" onclick="seekTo(0, 1973)">32:53.77</span></td>
                     <td><span class="tag">boom</span></td>
                     <td class="comment">don&#x27;t hate it, don&#x27;t love it. Puma&#x27;s already deep of him and clearing out, so it&#x27;s a bit crowded. Funkel prolly wants that one back tho. I would&#x27;ve taken zam upline</td>
                 </tr>
-                <tr>
+                <tr data-tags="zone o">
                     <td><span class="timestamp" onclick="seekTo(0, 2027)">33:47.56</span></td>
                     <td><span class="tag">zone o</span></td>
                     <td class="comment">great point</td>
                 </tr>
-                <tr>
+                <tr data-tags="ra">
                     <td><span class="timestamp" onclick="seekTo(0, 2124)">35:24.16</span></td>
                     <td><span class="tag">ra</span></td>
                     <td class="comment">nice handles here.</td>
                 </tr>
-                <tr>
+                <tr data-tags="dutch+oso">
                     <td><span class="timestamp" onclick="seekTo(0, 2124)">35:24.69</span></td>
                     <td><span class="tag">dutch+oso</span></td>
                     <td class="comment">great cut by oso, take a peek in the lane before going dutch,</td>
                 </tr>
-                <tr>
+                <tr data-tags="oso">
                     <td><span class="timestamp" onclick="seekTo(0, 2219)">36:59.28</span></td>
                     <td><span class="tag">oso</span></td>
                     <td class="comment">I like the process here. going to blame oz for going upline early. If you see him taking that space early though, wait and throw him a backhand upline</td>
                 </tr>
-                <tr>
+                <tr data-tags="ra">
                     <td><span class="timestamp" onclick="seekTo(0, 2241)">37:21.40</span></td>
                     <td><span class="tag">ra</span></td>
                     <td class="comment">idk if your preference is to faceguard here, but would reccomend trying to triangulate with the disc so you know when the throw goes up and where the disc is relative to the reset</td>
@@ -288,7 +348,7 @@
         </table>
     </div>
 
-    <div class="video-section">
+    <div class="video-section" id="section1">
         <h2 class="video-title">UCLA Smoke vs SDSU ｜ PDQ 2026</h2>
         <div class="video-container">
             <iframe id="player1"
@@ -297,7 +357,25 @@
                 allowfullscreen>
             </iframe>
         </div>
-        <table>
+        <div class="filter-bar" data-section="1">
+            <span class="filter-label">Filter:</span>
+            <span class="filter-btn all active" onclick="clearFilters(1)">All</span>
+            <span class="filter-btn bad" onclick="toggleFilter(1, 'bad')">bad</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'boom')">boom</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'chip')">chip</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'dutch')">dutch</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'fab')">fab</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'fuego')">fuego</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'garfunkel')">garfunkel</span>
+            <span class="filter-btn highlight" onclick="toggleFilter(1, 'highlight')">highlight</span>
+            <span class="filter-btn bad" onclick="toggleFilter(1, 'lowlight')">lowlight</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'oso')">oso</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'oz')">oz</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'rump')">rump</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'zam')">zam</span>
+            <span class="filter-btn" onclick="toggleFilter(1, 'zone o')">zone o</span>
+        </div>
+        <table id="table1">
             <thead>
                 <tr>
                     <th style="width: 80px;">Time</th>
@@ -306,122 +384,122 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                <tr data-tags="">
                     <td><span class="timestamp" onclick="seekTo(1, 300)">5:00.77</span></td>
                     <td></td>
                     <td class="comment">Nice force Side flow to power pos huck (grav, fab)</td>
                 </tr>
-                <tr>
+                <tr data-tags="dutch">
                     <td><span class="timestamp" onclick="seekTo(1, 361)">6:01.66</span></td>
                     <td><span class="tag">dutch</span></td>
                     <td class="comment">good + bad handler defense in same play</td>
                 </tr>
-                <tr>
+                <tr data-tags="fuego">
                     <td><span class="timestamp" onclick="seekTo(1, 456)">7:36.24</span></td>
                     <td><span class="tag">fuego</span></td>
                     <td class="comment">too much space</td>
                 </tr>
-                <tr>
+                <tr data-tags="bad, zone o">
                     <td><span class="timestamp" onclick="seekTo(1, 495)">8:15.50</span></td>
                     <td><span class="tag bad">bad</span><span class="tag">zone o</span></td>
                     <td class="comment">bad handler movement against diamond</td>
                 </tr>
-                <tr>
+                <tr data-tags="bad">
                     <td><span class="timestamp" onclick="seekTo(1, 677)">11:17.03</span></td>
                     <td><span class="tag bad">bad</span></td>
                     <td class="comment">butterfly cut D</td>
                 </tr>
-                <tr>
+                <tr data-tags="boom">
                     <td><span class="timestamp" onclick="seekTo(1, 771)">12:51.19</span></td>
                     <td><span class="tag">boom</span></td>
                     <td class="comment">gotta step out here</td>
                 </tr>
-                <tr>
+                <tr data-tags="chip">
                     <td><span class="timestamp" onclick="seekTo(1, 818)">13:38.80</span></td>
                     <td><span class="tag">chip</span></td>
                     <td class="comment">zone O, need movement</td>
                 </tr>
-                <tr>
+                <tr data-tags="chip">
                     <td><span class="timestamp" onclick="seekTo(1, 946)">15:46.71</span></td>
                     <td><span class="tag">chip</span></td>
                     <td class="comment">bad poaching</td>
                 </tr>
-                <tr>
+                <tr data-tags="chip">
                     <td><span class="timestamp" onclick="seekTo(1, 1015)">16:55.20</span></td>
                     <td><span class="tag">chip</span></td>
                     <td class="comment">bad huck look, too many cutters</td>
                 </tr>
-                <tr>
+                <tr data-tags="">
                     <td><span class="timestamp" onclick="seekTo(1, 1185)">19:45.53</span></td>
                     <td></td>
                     <td class="comment">[drago\ actually like this blade, throw it standing upright. w/o stepping out as much</td>
                 </tr>
-                <tr>
+                <tr data-tags="bad">
                     <td><span class="timestamp" onclick="seekTo(1, 1215)">20:15.36</span></td>
                     <td><span class="tag bad">bad</span></td>
                     <td class="comment">butterflyed on us</td>
                 </tr>
-                <tr>
+                <tr data-tags="chip">
                     <td><span class="timestamp" onclick="seekTo(1, 1269)">21:09.84</span></td>
                     <td><span class="tag">chip</span></td>
                     <td class="comment">bad mark here,collapse earlier</td>
                 </tr>
-                <tr>
+                <tr data-tags="boom">
                     <td><span class="timestamp" onclick="seekTo(1, 1281)">21:21.35</span></td>
                     <td><span class="tag">boom</span></td>
                     <td class="comment">just take your time here. Also keep your pivot foot down, prolly why it turned over</td>
                 </tr>
-                <tr>
+                <tr data-tags="oso">
                     <td><span class="timestamp" onclick="seekTo(1, 1327)">22:07.38</span></td>
                     <td><span class="tag">oso</span></td>
                     <td class="comment">really deep here, then cut up the open side, vertical cuts don&#x27;t help us here</td>
                 </tr>
-                <tr>
+                <tr data-tags="oso">
                     <td><span class="timestamp" onclick="seekTo(1, 1363)">22:43.20</span></td>
                     <td><span class="tag">oso</span></td>
                     <td class="comment">great reset timing here, step out more. great cut and continue throw as well</td>
                 </tr>
-                <tr>
+                <tr data-tags="fuego">
                     <td><span class="timestamp" onclick="seekTo(1, 1451)">24:11.80</span></td>
                     <td><span class="tag">fuego</span></td>
                     <td class="comment">stay where you were! you set up on the wrong side</td>
                 </tr>
-                <tr>
+                <tr data-tags="zam">
                     <td><span class="timestamp" onclick="seekTo(1, 1547)">25:47.53</span></td>
                     <td><span class="tag">zam</span></td>
                     <td class="comment">handler movement, don&#x27;t run up the breakside</td>
                 </tr>
-                <tr>
+                <tr data-tags="lowlight">
                     <td><span class="timestamp" onclick="seekTo(1, 1732)">28:52.18</span></td>
                     <td><span class="tag bad">lowlight</span></td>
                     <td class="comment">chip catch</td>
                 </tr>
-                <tr>
+                <tr data-tags="chip">
                     <td><span class="timestamp" onclick="seekTo(1, 1838)">30:38.99</span></td>
                     <td><span class="tag">chip</span></td>
                     <td class="comment">take a step off and stay on your toes</td>
                 </tr>
-                <tr>
+                <tr data-tags="garfunkel">
                     <td><span class="timestamp" onclick="seekTo(1, 1909)">31:49.92</span></td>
                     <td><span class="tag">garfunkel</span></td>
                     <td class="comment">Get more positive here, you&#x27;re shuffling backfield when you want to be pushing upfield for more space for ra to throw it</td>
                 </tr>
-                <tr>
+                <tr data-tags="oz">
                     <td><span class="timestamp" onclick="seekTo(1, 1985)">33:05.60</span></td>
                     <td><span class="tag">oz</span></td>
                     <td class="comment">need reset urgency</td>
                 </tr>
-                <tr>
+                <tr data-tags="fab">
                     <td><span class="timestamp" onclick="seekTo(1, 1997)">33:17.08</span></td>
                     <td><span class="tag">fab</span></td>
                     <td class="comment">great cut when your defender turns his back</td>
                 </tr>
-                <tr>
+                <tr data-tags="highlight">
                     <td><span class="timestamp" onclick="seekTo(1, 2156)">35:56.07</span></td>
                     <td><span class="tag highlight">highlight</span></td>
                     <td class="comment">rager bookends</td>
                 </tr>
-                <tr>
+                <tr data-tags="rump">
                     <td><span class="timestamp" onclick="seekTo(1, 2201)">36:41.38</span></td>
                     <td><span class="tag">rump</span></td>
                     <td class="comment">turnstile</td>
@@ -431,14 +509,92 @@
     </div>
 
     <script>
+        // Track active filters per section
+        var activeFilters = {};
+
         function seekTo(playerId, seconds) {
             var iframe = document.getElementById('player' + playerId);
             if (iframe) {
-                // Get base URL without any existing parameters
                 var src = iframe.src.split('?')[0];
-                // Reload iframe at the specified timestamp with autoplay
                 iframe.src = src + '?start=' + seconds + '&autoplay=1';
             }
+        }
+
+        function toggleFilter(sectionId, tag) {
+            if (!activeFilters[sectionId]) {
+                activeFilters[sectionId] = new Set();
+            }
+
+            var filters = activeFilters[sectionId];
+            if (filters.has(tag)) {
+                filters.delete(tag);
+            } else {
+                filters.add(tag);
+            }
+
+            applyFilters(sectionId);
+            updateFilterButtons(sectionId);
+        }
+
+        function clearFilters(sectionId) {
+            activeFilters[sectionId] = new Set();
+            applyFilters(sectionId);
+            updateFilterButtons(sectionId);
+        }
+
+        function applyFilters(sectionId) {
+            var table = document.getElementById('table' + sectionId);
+            if (!table) return;
+
+            var rows = table.querySelectorAll('tbody tr');
+            var filters = activeFilters[sectionId] || new Set();
+
+            rows.forEach(function(row) {
+                if (filters.size === 0) {
+                    row.classList.remove('hidden');
+                } else {
+                    var rowTags = row.getAttribute('data-tags') || '';
+                    var hasMatch = false;
+                    filters.forEach(function(filter) {
+                        if (rowTags.indexOf(filter) !== -1) {
+                            hasMatch = true;
+                        }
+                    });
+                    if (hasMatch) {
+                        row.classList.remove('hidden');
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        function updateFilterButtons(sectionId) {
+            var section = document.getElementById('section' + sectionId);
+            if (!section) return;
+
+            var filterBar = section.querySelector('.filter-bar');
+            if (!filterBar) return;
+
+            var buttons = filterBar.querySelectorAll('.filter-btn');
+            var filters = activeFilters[sectionId] || new Set();
+
+            buttons.forEach(function(btn) {
+                if (btn.classList.contains('all')) {
+                    if (filters.size === 0) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                } else {
+                    var tag = btn.textContent;
+                    if (filters.has(tag)) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                }
+            });
         }
     </script>
 </body>
