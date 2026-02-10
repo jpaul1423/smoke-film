@@ -49,6 +49,27 @@
             text-decoration: underline;
             color: #1a5a8a;
         }
+        .game-tree { list-style: none; padding-left: 20px; margin: 10px 0 0 0; }
+        .game-tree li { margin-bottom: 6px; position: relative; }
+        .game-tree li::before {
+            content: "└─";
+            color: #999;
+            margin-right: 8px;
+            font-family: monospace;
+        }
+        .game-tree a {
+            color: #2774AE;
+            text-decoration: none;
+        }
+        .game-tree a:hover {
+            text-decoration: underline;
+            color: #1a5a8a;
+        }
+        .game-meta {
+            color: #888;
+            font-size: 0.85em;
+            margin-left: 8px;
+        }
     </style>
 </head>
 <body>
@@ -58,9 +79,11 @@
     </div>
 
     <div class="tournament">
-        <h2>PDQ 2026</h2>
-        <ul class="game-list">
-            <li><a href="pdq-2026.html">All PDQ Games</a></li>
+        <h2><a href="pdq-2026/" style="color: #2774AE; text-decoration: none;">PDQ 2026</a></h2>
+        <ul class="game-tree">
+            <li><a href="pdq-2026/sdsu.html">UCLA Smoke vs SDSU</a><span class="game-meta">(24 annotations)</span></li>
+            <li><a href="pdq-2026/sb-blackout.html">UCLA Smoke vs SB Blackout</a><span class="game-meta">(32 annotations)</span></li>
+            <li><a href="pdq-2026/scab.html">UCLA Smoke vs SCAB</a><span class="game-meta">(33 annotations)</span></li>
         </ul>
     </div>
 

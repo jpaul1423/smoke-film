@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinovea Annotations</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f0f4f8;
+        }
+        .header-bar {
+            background: linear-gradient(135deg, #2774AE 0%, #1a5a8a 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(39,116,174,0.3);
+        }
+        .header-bar h1 { color: #FFD100; margin: 0; }
+        .header-bar a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9em; }
+        .header-bar a:hover { color: white; }
+        .video-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #FFD100;
+        }
+        .video-title {
+            font-size: 1.4em;
+            margin: 0 0 15px 0;
+            color: #2774AE;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin-bottom: 20px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        .no-video {
+            background: #eee;
+            padding: 40px;
+            text-align: center;
+            color: #666;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #2774AE;
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover { background: #f5f9fc; }
+        .timestamp {
+            font-family: monospace;
+            color: #2774AE;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+        .timestamp:hover { color: #1a5a8a; }
+        .tag {
+            display: inline-block;
+            background: #e8f4fd;
+            color: #2774AE;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-right: 4px;
+        }
+        .tag.highlight { background: #FFD100; color: #1a1a1a; }
+        .tag.bad, .tag.lowlight { background: #f8d7da; color: #721c24; }
+        .comment { color: #333; }
+        .filter-bar {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .filter-label {
+            font-weight: 600;
+            color: #555;
+            margin-right: 4px;
+        }
+        .filter-btn {
+            display: inline-block;
+            background: #e8f4fd;
+            color: #2774AE;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85em;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .filter-btn:hover { background: #d0e8f8; }
+        .filter-btn.active {
+            background: #2774AE;
+            color: white;
+            border-color: #1a5a8a;
+        }
+        .filter-btn.highlight { background: #FFD100; color: #1a1a1a; }
+        .filter-btn.highlight:hover { background: #e6be00; }
+        .filter-btn.highlight.active { background: #b8960a; border-color: #8a7008; }
+        .filter-btn.bad, .filter-btn.lowlight { background: #f8d7da; color: #721c24; }
+        .filter-btn.bad:hover, .filter-btn.lowlight:hover { background: #f1b0b7; }
+        .filter-btn.bad.active, .filter-btn.lowlight.active { background: #c9302c; color: white; border-color: #a02622; }
+        .filter-btn.all { background: #ddd; color: #333; }
+        .filter-btn.all:hover { background: #ccc; }
+        .filter-btn.all.active { background: #666; color: white; }
+        tr.hidden { display: none; }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            th, td { padding: 8px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-bar">
+        <h1>Game Film Annotations</h1>
+        <a href="index.html">&larr; Back to all games</a>
+    </div>
+
+    <div class="video-section" id="section0">
+        <h2 class="video-title">UCLA Smoke vs SCAB ｜ PDQ 2026</h2>
+        <div class="video-container">
+            <iframe id="player0"
+                src="https://www.youtube-nocookie.com/embed/PrM-5kJy96Y"
+                frameborder="0"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="filter-bar" data-section="0">
+            <span class="filter-label">Filter:</span>
+            <span class="filter-btn all active" onclick="clearFilters(0)">All</span>
+            <span class="filter-btn bad" onclick="toggleFilter(0, 'bad')">bad</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'boom')">boom</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'chip')">chip</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'dpr')">dpr</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'dutch')">dutch</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'fab')">fab</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'fuego')">fuego</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'garfunkel')">garfunkel</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'garfunmenkel')">garfunmenkel</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'hal')">hal</span>
+            <span class="filter-btn highlight" onclick="toggleFilter(0, 'highlight')">highlight</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'o')">o</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'oline')">oline</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'ra')">ra</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'rager')">rager</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'special teams')">special teams</span>
+            <span class="filter-btn" onclick="toggleFilter(0, 'stilt')">stilt</span>
+        </div>
+        <table id="table0">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Time</th>
+                    <th style="width: 150px;">Tags</th>
+                    <th>Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-tags="fab">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 27:15.77</span></td>
+                    <td><span class="tag">fab</span></td>
+                    <td class="comment">Nice under cut, if you see the off handler poaching the lane, that&#x27;s a great opportunity to make a hard cut to the breakside and get the disc over there</td>
+                </tr>
+                <tr data-tags="hal">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 27:07.96</span></td>
+                    <td><span class="tag">hal</span></td>
+                    <td class="comment">wait until you&#x27;re activiated plz, ty</td>
+                </tr>
+                <tr data-tags="fab">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 26:54.88</span></td>
+                    <td><span class="tag">fab</span></td>
+                    <td class="comment">you got plenty of time to catch this one.. body up then turn around and go get it.</td>
+                </tr>
+                <tr data-tags="stilt">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 26:31.92</span></td>
+                    <td><span class="tag">stilt</span></td>
+                    <td class="comment">you set up great, but just end up chasing them around and get run deep on</td>
+                </tr>
+                <tr data-tags="ra">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 26:01.66</span></td>
+                    <td><span class="tag">ra</span></td>
+                    <td class="comment">ngl didn&#x27;t know this was in your bag. awesome find, even better throw</td>
+                </tr>
+                <tr data-tags="fab">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 25:49.41</span></td>
+                    <td><span class="tag">fab</span></td>
+                    <td class="comment">when you get the ball here, look upfield for a second or two, to size up the downfield. then step out and break the mark</td>
+                </tr>
+                <tr data-tags="ra">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 24:34.87</span></td>
+                    <td><span class="tag">ra</span></td>
+                    <td class="comment">your defender is basically even/slightly underneath you... this is prime deep cut territory, either make a convincing cut and get them to panic and get a big under or send it. The little shimmy deep didn&#x27;t do much</td>
+                </tr>
+                <tr data-tags="oline, highlight">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 22:34.22</span></td>
+                    <td><span class="tag">oline</span><span class="tag highlight">highlight</span></td>
+                    <td class="comment">if we know they&#x27;re coming in a beta sag and we&#x27;re in side stack, let&#x27;s swing it for the years early, no point in staying open side. Nice throw zam, put some respect on my boy rager scabs</td>
+                </tr>
+                <tr data-tags="highlight">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 22:28.71</span></td>
+                    <td><span class="tag highlight">highlight</span></td>
+                    <td class="comment">alakazam dime ball</td>
+                </tr>
+                <tr data-tags="highlight">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 21:16.34</span></td>
+                    <td><span class="tag highlight">highlight</span></td>
+                    <td class="comment">dpr d</td>
+                </tr>
+                <tr data-tags="fab">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 18:38.88</span></td>
+                    <td><span class="tag">fab</span></td>
+                    <td class="comment">your guy is poaching here, esp after you clear, watch where your defender goes, you could be open!</td>
+                </tr>
+                <tr data-tags="ra">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 18:36.82</span></td>
+                    <td><span class="tag">ra</span></td>
+                    <td class="comment">awesome setup cut,we&#x27;re jus cutting to the wrong side. tbh since you have your guy beat here, still make that under cut to the break side</td>
+                </tr>
+                <tr data-tags="stilt">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 18:18.76</span></td>
+                    <td><span class="tag">stilt</span></td>
+                    <td class="comment">you leave your guy for help too late and they end up wide open breakside. Good time to trust your teammate to catch up and let them set the mark</td>
+                </tr>
+                <tr data-tags="special teams">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 17:43.96</span></td>
+                    <td><span class="tag">special teams</span></td>
+                    <td class="comment">gotta hit puma here. hard to gain momentum without a punt return</td>
+                </tr>
+                <tr data-tags="garfunkel">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 17:25.61</span></td>
+                    <td><span class="tag">garfunkel</span></td>
+                    <td class="comment">great cut, not my favorite look. esp when we&#x27;re playing vert against a fm or forcing toards the stack on the sideline, I&#x27;d prefer to swing and attack from the middle so our cutters can wih the outside or keep the inside lane</td>
+                </tr>
+                <tr data-tags="rager">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 16:47.77</span></td>
+                    <td><span class="tag">rager</span></td>
+                    <td class="comment">yes! great seven cut</td>
+                </tr>
+                <tr data-tags="garfunmenkel">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 15:51.28</span></td>
+                    <td><span class="tag">garfunmenkel</span></td>
+                    <td class="comment">off ball movement needs more urgency here. Get up field, talk to drago in the reset space, get to an advantegous spot for the trap side reset early, you&#x27;re a bit too far back which makes the around difficult.</td>
+                </tr>
+                <tr data-tags="chip">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 14:09.72</span></td>
+                    <td><span class="tag">chip</span></td>
+                    <td class="comment">great around. remebember to get back into the dump space, you sometimes black out, esp after a good difficult throw. Know where to go next.</td>
+                </tr>
+                <tr data-tags="garfunkel">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 13:32.71</span></td>
+                    <td><span class="tag">garfunkel</span></td>
+                    <td class="comment">not your turn... always check the lane before flashing in like that, we could&#x27;ve had a big under</td>
+                </tr>
+                <tr data-tags="stilt">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 12:28.98</span></td>
+                    <td><span class="tag">stilt</span></td>
+                    <td class="comment">pull with a straighter arm, your using your arm to get distance, which is why the disc turns over like that.</td>
+                </tr>
+                <tr data-tags="fuego">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 11:12.17</span></td>
+                    <td><span class="tag">fuego</span></td>
+                    <td class="comment">good setup on d, stay on your toes and keep your body in front of the strike/upline cut</td>
+                </tr>
+                <tr data-tags="garfunkel">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 10:47.45</span></td>
+                    <td><span class="tag">garfunkel</span></td>
+                    <td class="comment">once dpr clears here, look to move the ball laterally. In vert offense, you need to us the breakside early if were not winning 1v1 early in the stall</td>
+                </tr>
+                <tr data-tags="rager">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 10:17.92</span></td>
+                    <td><span class="tag">rager</span></td>
+                    <td class="comment">know where you are on the field... forcing them under in the ez isn&#x27;t going to do much</td>
+                </tr>
+                <tr data-tags="highlight">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 7:51.50</span></td>
+                    <td><span class="tag highlight">highlight</span></td>
+                    <td class="comment">chip poach block</td>
+                </tr>
+                <tr data-tags="dpr">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 4:45.55</span></td>
+                    <td><span class="tag">dpr</span></td>
+                    <td class="comment">good setup and playing phsyical defense, don&#x27;t let him get you opn your heels, absorb the contact and stay on your toes</td>
+                </tr>
+                <tr data-tags="highlight">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 2:58.61</span></td>
+                    <td><span class="tag highlight">highlight</span></td>
+                    <td class="comment">boom bid saves the day</td>
+                </tr>
+                <tr data-tags="o, boom">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 2:52.64</span></td>
+                    <td><span class="tag">o</span><span class="tag">boom</span></td>
+                    <td class="comment">really nice decision here to swing the ball early, causes the score.</td>
+                </tr>
+                <tr data-tags="bad">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 2:19.44</span></td>
+                    <td><span class="tag bad">bad</span></td>
+                    <td class="comment">butterfly cut, need deep help or switch</td>
+                </tr>
+                <tr data-tags="highlight, chip">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">- 1:27.22</span></td>
+                    <td><span class="tag highlight">highlight</span><span class="tag">chip</span></td>
+                    <td class="comment">drago huck (side note, this should be rager&#x27;s ball, chip is wayyy too deep and should come under )</td>
+                </tr>
+                <tr data-tags="dutch">
+                    <td><span class="timestamp" onclick="seekTo(0, 0)">29.73</span></td>
+                    <td><span class="tag">dutch</span></td>
+                    <td class="comment">as soon as you see this ball go up, need to haul ass upfield and to the break side to prevent the swing.</td>
+                </tr>
+                <tr data-tags="bad">
+                    <td><span class="timestamp" onclick="seekTo(0, 63)">1:03.30</span></td>
+                    <td><span class="tag bad">bad</span></td>
+                    <td class="comment">butterfly cut</td>
+                </tr>
+                <tr data-tags="chip">
+                    <td><span class="timestamp" onclick="seekTo(0, 110)">1:50.44</span></td>
+                    <td><span class="tag">chip</span></td>
+                    <td class="comment">another case of &quot;you need to come under, this would&#x27;ve been a nice ball for boom w/o your defender in the way</td>
+                </tr>
+                <tr data-tags="highlight">
+                    <td><span class="timestamp" onclick="seekTo(0, 201)">3:21.27</span></td>
+                    <td><span class="tag highlight">highlight</span></td>
+                    <td class="comment">breakside action score</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Track active filters per section
+        var activeFilters = {};
+
+        function seekTo(playerId, seconds) {
+            var iframe = document.getElementById('player' + playerId);
+            if (iframe) {
+                var src = iframe.src.split('?')[0];
+                iframe.src = src + '?start=' + seconds + '&autoplay=1';
+            }
+        }
+
+        function toggleFilter(sectionId, tag) {
+            if (!activeFilters[sectionId]) {
+                activeFilters[sectionId] = new Set();
+            }
+
+            var filters = activeFilters[sectionId];
+            if (filters.has(tag)) {
+                filters.delete(tag);
+            } else {
+                filters.add(tag);
+            }
+
+            applyFilters(sectionId);
+            updateFilterButtons(sectionId);
+        }
+
+        function clearFilters(sectionId) {
+            activeFilters[sectionId] = new Set();
+            applyFilters(sectionId);
+            updateFilterButtons(sectionId);
+        }
+
+        function applyFilters(sectionId) {
+            var table = document.getElementById('table' + sectionId);
+            if (!table) return;
+
+            var rows = table.querySelectorAll('tbody tr');
+            var filters = activeFilters[sectionId] || new Set();
+
+            // Convert filters to lowercase for case-insensitive matching
+            var filtersLower = new Set();
+            filters.forEach(function(f) { filtersLower.add(f.toLowerCase()); });
+
+            rows.forEach(function(row) {
+                if (filters.size === 0) {
+                    row.classList.remove('hidden');
+                } else {
+                    var rowTagsStr = row.getAttribute('data-tags') || '';
+                    // Split into individual tags and check for exact match (case-insensitive)
+                    var rowTags = rowTagsStr.split(', ').map(function(t) { return t.toLowerCase(); });
+                    var hasMatch = false;
+                    rowTags.forEach(function(tag) {
+                        if (filtersLower.has(tag)) {
+                            hasMatch = true;
+                        }
+                    });
+                    if (hasMatch) {
+                        row.classList.remove('hidden');
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        function updateFilterButtons(sectionId) {
+            var section = document.getElementById('section' + sectionId);
+            if (!section) return;
+
+            var filterBar = section.querySelector('.filter-bar');
+            if (!filterBar) return;
+
+            var buttons = filterBar.querySelectorAll('.filter-btn');
+            var filters = activeFilters[sectionId] || new Set();
+
+            buttons.forEach(function(btn) {
+                if (btn.classList.contains('all')) {
+                    if (filters.size === 0) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                } else {
+                    var tag = btn.textContent;
+                    if (filters.has(tag)) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
